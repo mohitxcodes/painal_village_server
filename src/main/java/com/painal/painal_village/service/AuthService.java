@@ -2,7 +2,6 @@ package com.painal.painal_village.service;
 
 import com.painal.painal_village.dto.AuthResponse;
 import com.painal.painal_village.dto.LoginRequest;
-import com.painal.painal_village.dto.SignupRequest;
 import com.painal.painal_village.entity.User;
 import com.painal.painal_village.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -15,27 +14,6 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-
-    public AuthResponse signup(SignupRequest request) {
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email is already registered");
-        }
-
-        User user = new User();
-        user.setName(request.getName());
-        user.setEmail(request.getEmail().toLowerCase().trim());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
-
-        User saved = userRepository.save(user);
-
-        return new AuthResponse(
-                saved.getId(),
-                saved.getName(),
-                saved.getEmail(),
-                saved.getRole(),
-                "Account created successfully"
-        );
-    }
 
     public AuthResponse login(LoginRequest request) {
         User user = userRepository
